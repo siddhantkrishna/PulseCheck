@@ -16,3 +16,4 @@ def del_target(tid):
 @api_bp.route('/stats', methods=['GET'])
 def stats():
     return jsonify({'logs': PingLog.get_recent(100)})
+# API v1 routes finalized
