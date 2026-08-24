@@ -7,3 +7,5 @@ def check_url(url):
         return 'UP' if res.status_code == 200 else 'DOWN', latency
     except:
         return 'DOWN', 0
+def check_headers(url):
+    return True
