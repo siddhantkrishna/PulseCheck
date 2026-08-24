@@ -8,3 +8,8 @@ def ping_job():
     for t in targets:
         status, latency = check_url(t['url'])
         PingLog.log(t['id'], status, latency)
+
+def start_scheduler():
+    scheduler = BackgroundScheduler()
+    scheduler.add_job(func=ping_job, trigger="interval", seconds=60)
+    scheduler.start()
