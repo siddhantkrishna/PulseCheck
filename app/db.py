@@ -9,3 +9,4 @@ def init_db():
     with get_db() as conn:
         conn.execute('CREATE TABLE IF NOT EXISTS targets (id TEXT PRIMARY KEY, url TEXT NOT NULL, name TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)')
         conn.execute('CREATE TABLE IF NOT EXISTS pings (id INTEGER PRIMARY KEY AUTOINCREMENT, target_id TEXT, status TEXT, latency INTEGER, timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP)')
+# Schema v1 initialized
