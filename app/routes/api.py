@@ -13,3 +13,6 @@ def targets():
 def del_target(tid):
     Target.delete(tid)
     return jsonify({'status': 'deleted'})
+@api_bp.route('/stats', methods=['GET'])
+def stats():
+    return jsonify({'logs': PingLog.get_recent(100)})
