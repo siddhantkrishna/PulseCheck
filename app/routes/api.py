@@ -9,3 +9,7 @@ def targets():
         Target.create(data['url'], data.get('name', 'Unknown'))
         return jsonify({'status': 'added'})
     return jsonify(Target.get_all())
+@api_bp.route('/targets/<tid>', methods=['DELETE'])
+def del_target(tid):
+    Target.delete(tid)
+    return jsonify({'status': 'deleted'})
