@@ -28,3 +28,12 @@ function initChart() {
     chart = new Chart(ctx, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false } });
 }
 initChart();
+async function fetchStats() {
+    const res = await fetch('/api/stats');
+    const data = await res.json();
+    let lats = data.logs.map(l => l.latency).filter(l => l > 0);
+    if(lats.length > 0) {
+        let avg = Math.round(lats.reduce((a,b)=>a+b,0)/lats.length);
+        document.getElementById('stat-latency').innerText = avg + 'ms';
+    }
+}
