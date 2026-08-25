@@ -10,3 +10,15 @@ document.getElementById('add-form').addEventListener('submit', async(e) => {
     await fetch('/api/targets', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name,url})});
     fetchTargets();
 });
+async function fetchTargets() {
+    const res = await fetch('/api/targets');
+    const data = await res.json();
+    document.getElementById('stat-total').innerText = data.length;
+    document.getElementById('targets-body').innerHTML = data.map(t => 
+        '<tr><td class="p-3">' + t.name + '</td><td class="p-3">' + t.url + '</td><td class="p-3"><button onclick="del(\'' + t.id + '\')" class="text-red-400">Delete</button></td></tr>'
+    ).join('');
+}
+async function del(id) {
+    await fetch('/api/targets/' + id, {method:'DELETE'});
+    fetchTargets();
+}
