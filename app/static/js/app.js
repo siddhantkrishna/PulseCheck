@@ -22,3 +22,9 @@ async function del(id) {
     await fetch('/api/targets/' + id, {method:'DELETE'});
     fetchTargets();
 }
+let chart;
+function initChart() {
+    const ctx = document.getElementById('latencyChart').getContext('2d');
+    chart = new Chart(ctx, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false } });
+}
+initChart();
