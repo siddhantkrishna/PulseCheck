@@ -1,4 +1,4 @@
-﻿from flask import Flask
+from flask import Flask
 from app.config import Config
 from app.db import init_db
 from app.routes.api import api_bp

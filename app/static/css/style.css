@@ -2,7 +2,7 @@
 
 body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-.glass-card {
+ glass-card {
     background: rgba(15, 23, 42, 0.7);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -10,5 +10,5 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
 }
 
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #020617; }
+::-webkit-scrollbar-thumb { background: #020617; }
 ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
