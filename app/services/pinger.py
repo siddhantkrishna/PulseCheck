@@ -1,11 +1,12 @@
-import requests, time
+﻿import requests
+import time
+
 def check_url(url):
     try:
         start = time.time()
-        res = requests.get(url, timeout=5)
+        res = requests.get(url, timeout=5, headers={'User-Agent': 'PulseCheck/1.0'})
         latency = int((time.time() - start) * 1000)
-        return 'UP' if res.status_code == 200 else 'DOWN', latency
-    except:
+        status = 'UP' if res.status_code < 400 else 'DOWN'
+        return status, latency
+    except Exception:
         return 'DOWN', 0
-def check_headers(url):
-    return True
