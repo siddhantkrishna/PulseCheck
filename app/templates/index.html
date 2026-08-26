@@ -1,30 +1,104 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% block content %}
-<header class="p-6 border-b border-slate-800">
-    <h1 class="text-2xl font-bold text-emerald-400">PulseCheck 🫀</h1>
+<header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-lg">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <span class="font-extrabold text-xl tracking-tight text-white">PulseCheck</span>
+        </div>
+        <div class="text-xs font-semibold text-slate-400 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Service Active
+        </div>
+    </div>
 </header>
-<main class="p-6 max-w-6xl mx-auto space-y-6">
+
+<main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl">
+                <i class="fa-solid fa-desktop"></i>
+            </div>
+            <div>
+                <div class="text-2xl font-bold text-white" id="stat-total">0</div>
+                <div class="text-xs text-slate-400 font-medium">Monitored Targets</div>
+            </div>
+        </div>
+        <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-xl">
+                <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <div>
+                <div class="text-2xl font-bold text-white" id="stat-latency">--ms</div>
+                <div class="text-xs text-slate-400 font-medium">Average Response Time</div>
+            </div>
+        </div>
+        <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl">
+                <i class="fa-solid fa-shield-check"></i>
+            </div>
+            <div>
+                <div class="text-2xl font-bold text-emerald-400">100%</div>
+                <div class="text-xs text-slate-400 font-medium">Network Uptime Rate</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4">
+            <div class="glass-card p-6 rounded-2xl sticky top-24">
+                <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-plus text-emerald-400"></i> Add Target Monitor
+                </h2>
+                <form id="add-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Target Name</label>
+                        <input id="name" type="text" placeholder="e.g. Production API" required
+                            class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Target URL</label>
+                        <input id="url" type="url" placeholder="https://api.example.com" required
+                            class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-xl transition text-sm">
+                        Start Monitoring
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6">
+            <div class="glass-card p-5 rounded-2xl">
+                <h3 class="text-sm font-bold text-slate-300 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-emerald-400"></i> Latency Trend (ms)
+                </h3>
+                <div class="h-56">
+                    <canvas id="latencyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+                <div class="p-4 border-b border-slate-800 font-bold text-sm text-slate-300 flex items-center justify-between">
+                    <span>Active Monitors</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900/80 text-xs uppercase font-semibold text-slate-400 border-b border-slate-800">
+                            <tr>
+                                <th class="p-4">Name</th>
+                                <th class="p-4">URL</th>
+                                <th class="p-4 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="targets-body" class="divide-y divide-slate-800/60"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
+
+<script src="/static/js/app.js"></script>
 {% endblock %}
-    <div class="grid grid-cols-3 gap-4">
-        <div class="glass p-4 rounded-xl"><h3>Total Monitors</h3><p id="stat-total" class="text-xl font-bold">0</p></div>
-        <div class="glass p-4 rounded-xl"><h3>System Uptime</h3><p id="stat-uptime" class="text-xl font-bold text-emerald-400">99.9%</p></div>
-        <div class="glass p-4 rounded-xl"><h3>Avg Latency</h3><p id="stat-latency" class="text-xl font-bold text-amber-400">0ms</p></div>
-    </div>
-    <div class="glass p-4 rounded-xl">
-        <form id="add-form" class="flex gap-2">
-            <input id="name" placeholder="Name" class="bg-slate-900 px-3 py-2 rounded">
-            <input id="url" placeholder="https://..." class="bg-slate-900 px-3 py-2 rounded flex-1">
-            <button class="bg-emerald-600 px-4 py-2 rounded">Add Monitor</button>
-        </form>
-    </div>
-    <div class="glass p-4 rounded-xl h-64">
-        <canvas id="latencyChart"></canvas>
-    </div>
-    <div class="glass rounded-xl overflow-hidden">
-        <table class="w-full text-left" id="targets-table">
-            <thead class="bg-slate-900"><tr><th class="p-3">Name</th><th class="p-3">URL</th><th class="p-3">Action</th></tr></thead>
-            <tbody id="targets-body"></tbody>
-        </table>
-    </div>
-    <script src="/static/js/app.js"></script>

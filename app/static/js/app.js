@@ -1,4 +1,4 @@
-﻿let chart = null;
+let chart = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     initChart();
