@@ -11,5 +11,5 @@ def ping_job():
 
 def start_scheduler():
     scheduler = BackgroundScheduler()
-    scheduler.add_job(func=ping_job, trigger="interval", seconds=60)
+    scheduler.add_job(func=ping_job, trigger="interval", seconds=30)
     scheduler.start()
